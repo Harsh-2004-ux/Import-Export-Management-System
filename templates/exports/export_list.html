@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}Export Orders{% endblock %}
+{% block page_title %}Export Orders{% endblock %}
+{% block page_subtitle %}{{ exports.paginator.count|default:exports|length }} export orders{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <form class="d-flex flex-wrap gap-2" method="get">
+    <input type="text" name="q" value="{{ request.GET.q }}" class="form-control" style="width:200px;" placeholder="Search export #, tracking...">
+    <select name="status" class="form-select" style="width:150px;">
+      <option value="">All Payment Status</option>
+      <option value="PAID" {% if request.GET.status == 'PAID' %}selected{% endif %}>Paid</option>
+      <option value="PENDING" {% if request.GET.status == 'PENDING' %}selected{% endif %}>Pending</option>
+      <option value="PARTIAL" {% if request.GET.status == 'PARTIAL' %}selected{% endif %}>Partial</option>
+    </select>
+    <input type="date" name="date_from" value="{{ request.GET.date_from }}" class="form-control" style="width:150px;">
+    <input type="date" name="date_to" value="{{ request.GET.date_to }}" class="form-control" style="width:150px;">
+    <button class="btn btn-primary"><i class="fa-solid fa-filter"></i></button>
+  </form>
+  <a href="{% url 'exports:create' %}" class="btn btn-teal"><i class="fa-solid fa-plus me-1"></i>Add Export Order</a>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Export #</th><th>Customer</th><th>Product</th><th>Qty</th><th>Total Price</th><th>Shipment Date</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        {% for o in exports %}
+        <tr>
+          <td><a href="{% url 'exports:detail' o.pk %}" class="fw-semibold">{{ o.export_number }}</a></td>
+          <td>{{ o.customer.company_name }}</td><td>{{ o.product.name }}</td><td>{{ o.quantity }}</td>
+          <td>{{ o.total_price|currency }}</td><td>{{ o.shipment_date }}</td>
+          <td><span class="badge-status bg-soft-{{ o.payment_status|badge_class }}">{{ o.get_payment_status_display }}</span></td>
+          <td class="text-end">
+            <a href="{% url 'exports:detail' o.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-eye"></i></a>
+            {% if can_manage %}<a href="{% url 'exports:update' o.pk %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>{% endif %}
+            {% if is_owner %}
+            <form action="{% url 'exports:delete' o.pk %}" method="post" class="d-inline confirm-delete" data-item-name="{{ o.export_number }}">
+              {% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}<tr><td colspan="8" class="text-center text-muted py-4">No export orders found.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

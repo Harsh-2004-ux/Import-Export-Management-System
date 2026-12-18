@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}Profit & Loss Report{% endblock %}
+{% block page_title %}Profit &amp; Loss Report{% endblock %}
+{% block page_subtitle %}Per-product margin analysis{% endblock %}
+{% block content %}
+{% include 'partials/report_toolbar.html' %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table data-table align-middle mb-0">
+      <thead><tr><th>Product</th><th>Imported Qty</th><th>Exported Qty</th><th>Total Cost</th><th>Total Revenue</th><th>Profit / Loss</th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr><td>{{ row.0 }}</td><td>{{ row.1 }}</td><td>{{ row.2 }}</td><td>{{ row.3|currency }}</td><td>{{ row.4|currency }}</td>
+          <td class="{% if row.5 >= 0 %}text-success{% else %}text-danger{% endif %} fw-semibold">{{ row.5|currency }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

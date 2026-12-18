@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}Export Report{% endblock %}
+{% block page_title %}Export Report{% endblock %}
+{% block page_subtitle %}All export orders{% endblock %}
+{% block content %}
+{% include 'partials/report_toolbar.html' %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table data-table align-middle mb-0">
+      <thead><tr><th>Export #</th><th>Customer</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total Price</th><th>Shipment Date</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+        <tr><td>{{ o.export_number }}</td><td>{{ o.customer.company_name }}</td><td>{{ o.product.name }}</td><td>{{ o.quantity }}</td>
+          <td>{{ o.selling_price|currency }}</td><td>{{ o.total_price|currency }}</td><td>{{ o.shipment_date }}</td>
+          <td><span class="badge-status bg-soft-{{ o.payment_status|badge_class }}">{{ o.get_payment_status_display }}</span></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

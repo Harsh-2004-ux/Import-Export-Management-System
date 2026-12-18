@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}{{ req.request_number }}{% endblock %}
+{% block page_title %}{{ req.request_number }}{% endblock %}
+{% block page_subtitle %}Inventory Approval Request{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between mb-3">
+        <span class="badge-status bg-soft-{{ req.status|badge_class }}">{{ req.get_status_display }}</span>
+      </div>
+      <div class="row g-3 small">
+        <div class="col-md-6"><span class="text-muted">Product</span><div class="fw-semibold">{{ req.product.name }}</div></div>
+        <div class="col-md-6"><span class="text-muted">Request Type</span><div class="fw-semibold">{{ req.get_request_type_display }}</div></div>
+        <div class="col-md-6"><span class="text-muted">Quantity</span><div class="fw-semibold">{{ req.quantity }}</div></div>
+        <div class="col-md-6"><span class="text-muted">Requested By</span><div class="fw-semibold">{{ req.requested_by.username }}</div></div>
+        <div class="col-md-6"><span class="text-muted">Requested At</span><div class="fw-semibold">{{ req.requested_at }}</div></div>
+        {% if req.reviewed_by %}
+        <div class="col-md-6"><span class="text-muted">Reviewed By</span><div class="fw-semibold">{{ req.reviewed_by.username }} on {{ req.reviewed_at }}</div></div>
+        {% endif %}
+        <div class="col-12"><span class="text-muted">Reason</span><div class="fw-semibold">{{ req.reason|default:'—' }}</div></div>
+        {% if req.review_note %}<div class="col-12"><span class="text-muted">Review Note</span><div class="fw-semibold">{{ req.review_note }}</div></div>{% endif %}
+      </div>
+
+      {% if req.status == 'PENDING' and can_manage %}
+      <div class="mt-4 d-flex gap-2">
+        <form method="post" action="{% url 'approvals:approve' req.pk %}" class="confirm-approve">
+          {% csrf_token %}
+          <input type="hidden" name="review_note" value="">
+          <button class="btn btn-teal"><i class="fa-solid fa-check me-1"></i>Approve</button>
+        </form>
+        <form method="post" action="{% url 'approvals:reject' req.pk %}" class="confirm-reject">
+          {% csrf_token %}
+          <input type="hidden" name="review_note" value="">
+          <button class="btn btn-outline-danger"><i class="fa-solid fa-xmark me-1"></i>Reject</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-3"><a href="{% url 'approvals:list' %}" class="btn btn-outline-secondary w-100"><i class="fa-solid fa-arrow-left me-1"></i>Back to Requests</a></div>
+  </div>
+</div>
+{% endblock %}

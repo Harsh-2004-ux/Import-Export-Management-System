@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load iems_extras humanize %}
+{% block title %}My Dashboard{% endblock %}
+{% block page_title %}Welcome, {{ request.user.first_name|default:request.user.username }}{% endblock %}
+{% block page_subtitle %}Your orders, requests and inventory overview{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <a href="{% url 'imports:create' %}" class="text-decoration-none">
+      <div class="stat-tile"><div class="icon-wrap bg-soft-navy"><i class="fa-solid fa-ship"></i></div>
+        <div><div class="value">New</div><div class="label">Add Import Order</div></div></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'exports:create' %}" class="text-decoration-none">
+      <div class="stat-tile"><div class="icon-wrap bg-soft-teal"><i class="fa-solid fa-plane-departure"></i></div>
+        <div><div class="value">New</div><div class="label">Add Export Order</div></div></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'approvals:create' %}" class="text-decoration-none">
+      <div class="stat-tile"><div class="icon-wrap bg-soft-amber"><i class="fa-solid fa-clipboard-list"></i></div>
+        <div><div class="value">New</div><div class="label">Request Inventory Change</div></div></div>
+    </a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">My Import Orders</h6>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Number</th><th>Product</th><th>Qty</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for o in my_imports %}
+          <tr><td>{{ o.import_number }}</td><td>{{ o.product.name }}</td><td>{{ o.quantity }}</td>
+            <td><span class="badge-status bg-soft-{{ o.payment_status|badge_class }}">{{ o.get_payment_status_display }}</span></td></tr>
+          {% empty %}<tr><td colspan="4" class="text-muted text-center py-3">You haven't added any import orders yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">My Export Orders</h6>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Number</th><th>Product</th><th>Qty</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for o in my_exports %}
+          <tr><td>{{ o.export_number }}</td><td>{{ o.product.name }}</td><td>{{ o.quantity }}</td>
+            <td><span class="badge-status bg-soft-{{ o.payment_status|badge_class }}">{{ o.get_payment_status_display }}</span></td></tr>
+          {% empty %}<tr><td colspan="4" class="text-muted text-center py-3">You haven't added any export orders yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">My Inventory Requests</h6>
+      <ul class="list-unstyled small mb-0">
+        {% for r in my_requests %}
+        <li class="d-flex justify-content-between border-bottom py-2">
+          <span>{{ r.get_request_type_display }} · {{ r.product.name }} ({{ r.quantity }})</span>
+          <span class="badge-status bg-soft-{{ r.status|badge_class }}">{{ r.get_status_display }}</span>
+        </li>
+        {% empty %}<li class="text-muted py-2">No requests submitted yet.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Low Stock Alerts</h6>
+      <ul class="list-unstyled small mb-0">
+        {% for p in low_stock_products %}
+        <li class="d-flex justify-content-between border-bottom py-2">
+          <span>{{ p.name }}</span>
+          <span class="text-danger fw-semibold">{{ p.current_stock }} left</span>
+        </li>
+        {% empty %}<li class="text-muted py-2">All products are sufficiently stocked.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}Approval Requests{% endblock %}
+{% block page_title %}Inventory Approval Requests{% endblock %}
+{% block page_subtitle %}{% if is_employee %}Your submitted requests{% else %}Review employee stock requests{% endif %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <form class="d-flex flex-wrap gap-2" method="get">
+    <select name="status" class="form-select" style="width:180px;">
+      <option value="">All Status</option>
+      <option value="PENDING" {% if request.GET.status == 'PENDING' %}selected{% endif %}>Pending</option>
+      <option value="APPROVED" {% if request.GET.status == 'APPROVED' %}selected{% endif %}>Approved</option>
+      <option value="REJECTED" {% if request.GET.status == 'REJECTED' %}selected{% endif %}>Rejected</option>
+    </select>
+    <button class="btn btn-primary"><i class="fa-solid fa-filter"></i></button>
+  </form>
+  <a href="{% url 'approvals:create' %}" class="btn btn-teal"><i class="fa-solid fa-plus me-1"></i>New Request</a>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Request #</th><th>Product</th><th>Type</th><th>Qty</th><th>Requested By</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        {% for r in requests %}
+        <tr>
+          <td class="fw-semibold"><a href="{% url 'approvals:detail' r.pk %}">{{ r.request_number }}</a></td>
+          <td>{{ r.product.name }}</td>
+          <td><span class="badge-status {% if r.request_type == 'ADD' %}bg-soft-success{% else %}bg-soft-danger{% endif %}">{{ r.get_request_type_display }}</span></td>
+          <td>{{ r.quantity }}</td>
+          <td>{{ r.requested_by.username }}</td>
+          <td><span class="badge-status bg-soft-{{ r.status|badge_class }}">{{ r.get_status_display }}</span></td>
+          <td class="text-end">
+            <a href="{% url 'approvals:detail' r.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-eye"></i></a>
+          </td>
+        </tr>
+        {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">No requests found.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

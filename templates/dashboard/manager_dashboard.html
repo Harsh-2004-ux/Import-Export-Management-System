@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load iems_extras humanize static %}
+{% block title %}Manager Dashboard{% endblock %}
+{% block page_title %}Manager Dashboard{% endblock %}
+{% block page_subtitle %}Operational overview & pending approvals{% endblock %}
+
+{% block content %}
+<div id="dashboardData"
+     data-months='{{ chart_months|safe }}'
+     data-imports='{{ chart_imports|safe }}'
+     data-exports='{{ chart_exports|safe }}'
+     style="display:none;"></div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-navy"><i class="fa-solid fa-ship"></i></div>
+      <div><div class="value">{{ total_imports|currency }}</div><div class="label">Total Imports</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-teal"><i class="fa-solid fa-plane-departure"></i></div>
+      <div><div class="value">{{ total_exports|currency }}</div><div class="label">Total Exports</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-amber"><i class="fa-solid fa-hourglass-half"></i></div>
+      <div><div class="value">{{ pending_payments|currency }}</div><div class="label">Pending Payments</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div><div class="value">{{ low_stock_count }}</div><div class="label">Low Stock Items</div></div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Monthly Imports vs Exports</h6>
+      <canvas id="importExportChart" height="110"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0">Pending Approvals</h6>
+        <a href="{% url 'approvals:list' %}" class="small">View all</a>
+      </div>
+      <ul class="list-unstyled small mb-0">
+        {% for r in pending_requests %}
+        <li class="d-flex justify-content-between border-bottom py-2">
+          <a href="{% url 'approvals:detail' r.pk %}">{{ r.get_request_type_display }} · {{ r.product.name }} ({{ r.quantity }})</a>
+          <span class="text-muted">{{ r.requested_by.username }}</span>
+        </li>
+        {% empty %}
+        <li class="text-muted py-2">No pending requests.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Recent Import Orders</h6>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Number</th><th>Supplier</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for o in recent_imports %}
+          <tr><td>{{ o.import_number }}</td><td>{{ o.supplier.company_name }}</td><td>{{ o.total_cost|currency }}</td>
+            <td><span class="badge-status bg-soft-{{ o.payment_status|badge_class }}">{{ o.get_payment_status_display }}</span></td></tr>
+          {% empty %}<tr><td colspan="4" class="text-muted text-center py-3">No import orders yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Recent Export Orders</h6>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Number</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for o in recent_exports %}
+          <tr><td>{{ o.export_number }}</td><td>{{ o.customer.company_name }}</td><td>{{ o.total_price|currency }}</td>
+            <td><span class="badge-status bg-soft-{{ o.payment_status|badge_class }}">{{ o.get_payment_status_display }}</span></td></tr>
+          {% empty %}<tr><td colspan="4" class="text-muted text-center py-3">No export orders yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard-charts.js' %}"></script>
+{% endblock %}

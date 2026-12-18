@@ -1,0 +1,82 @@
+{% load static %}
+<aside class="sidebar" id="appSidebar">
+  <div class="sidebar-brand">
+    <div class="mark"><i class="fa-solid fa-anchor"></i></div>
+    <div>
+      <div class="name">IEMS</div>
+      <div class="tag">Import &middot; Export</div>
+    </div>
+  </div>
+  <div class="route-line"></div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <a class="nav-link {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard:redirect' %}">
+      <i class="fa-solid fa-gauge-high"></i> Dashboard
+    </a>
+
+    <div class="nav-section-label">Operations</div>
+    <a class="nav-link {% if request.resolver_match.app_name == 'inventory' %}active{% endif %}" href="{% url 'inventory:list' %}">
+      <i class="fa-solid fa-boxes-stacked"></i> Inventory
+    </a>
+    <a class="nav-link {% if request.resolver_match.app_name == 'imports' %}active{% endif %}" href="{% url 'imports:list' %}">
+      <i class="fa-solid fa-ship"></i> Import Orders
+    </a>
+    <a class="nav-link {% if request.resolver_match.app_name == 'exports' %}active{% endif %}" href="{% url 'exports:list' %}">
+      <i class="fa-solid fa-plane-departure"></i> Export Orders
+    </a>
+    <a class="nav-link {% if request.resolver_match.app_name == 'approvals' %}active{% endif %}" href="{% url 'approvals:list' %}">
+      <i class="fa-solid fa-clipboard-check"></i> Approval Requests
+    </a>
+
+    <div class="nav-section-label">Contacts</div>
+    <a class="nav-link {% if request.resolver_match.app_name == 'suppliers' %}active{% endif %}" href="{% url 'suppliers:list' %}">
+      <i class="fa-solid fa-industry"></i> Suppliers
+    </a>
+    <a class="nav-link {% if request.resolver_match.app_name == 'customers' %}active{% endif %}" href="{% url 'customers:list' %}">
+      <i class="fa-solid fa-handshake"></i> Customers
+    </a>
+
+    {% if can_manage %}
+    <div class="nav-section-label">Finance</div>
+    <a class="nav-link {% if request.resolver_match.app_name == 'payments' %}active{% endif %}" href="{% url 'payments:list' %}">
+      <i class="fa-solid fa-money-bill-transfer"></i> Payments
+    </a>
+    <a class="nav-link {% if request.resolver_match.app_name == 'reports' %}active{% endif %}" href="{% url 'reports:home' %}">
+      <i class="fa-solid fa-chart-line"></i> Reports
+    </a>
+    {% endif %}
+
+    {% if can_manage %}
+    <div class="nav-section-label">People</div>
+    <a class="nav-link {% if request.resolver_match.app_name == 'employees' %}active{% endif %}" href="{% url 'employees:list' %}">
+      <i class="fa-solid fa-users"></i> Employees
+    </a>
+    {% endif %}
+
+    {% if is_owner %}
+    <a class="nav-link {% if request.resolver_match.url_name == 'user_list' %}active{% endif %}" href="{% url 'accounts:user_list' %}">
+      <i class="fa-solid fa-user-shield"></i> Manage Roles
+    </a>
+    <a class="nav-link" href="{% url 'admin:core_auditlog_changelist' %}">
+      <i class="fa-solid fa-list-check"></i> Audit Logs
+    </a>
+    <a class="nav-link" href="{% url 'admin:index' %}">
+      <i class="fa-solid fa-database"></i> Admin / Backup
+    </a>
+    {% endif %}
+
+    <div class="nav-section-label">Account</div>
+    <a class="nav-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}" href="{% url 'accounts:profile' %}">
+      <i class="fa-solid fa-id-badge"></i> My Profile
+    </a>
+    <a class="nav-link" href="{% url 'accounts:logout' %}">
+      <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+  </nav>
+
+  <div class="sidebar-foot">
+    Logged in as <strong>{{ request.user.username }}</strong><br>
+    Role: {{ request.user.get_role_display }}
+  </div>
+</aside>

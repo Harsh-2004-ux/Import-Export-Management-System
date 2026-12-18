@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}Payments{% endblock %}
+{% block page_title %}Payments{% endblock %}
+{% block page_subtitle %}Incoming, outgoing, pending & paid{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="stat-tile"><div class="icon-wrap bg-soft-success"><i class="fa-solid fa-arrow-down"></i></div><div><div class="value">{{ total_incoming|currency }}</div><div class="label">Total Incoming (Paid)</div></div></div></div>
+  <div class="col-md-4"><div class="stat-tile"><div class="icon-wrap bg-soft-navy"><i class="fa-solid fa-arrow-up"></i></div><div><div class="value">{{ total_outgoing|currency }}</div><div class="label">Total Outgoing (Paid)</div></div></div></div>
+  <div class="col-md-4"><div class="stat-tile"><div class="icon-wrap bg-soft-amber"><i class="fa-solid fa-hourglass-half"></i></div><div><div class="value">{{ total_pending }}</div><div class="label">Pending / Partial Count</div></div></div></div>
+</div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <form class="d-flex flex-wrap gap-2" method="get">
+    <select name="direction" class="form-select" style="width:180px;">
+      <option value="">All Directions</option>
+      <option value="INCOMING" {% if request.GET.direction == 'INCOMING' %}selected{% endif %}>Incoming</option>
+      <option value="OUTGOING" {% if request.GET.direction == 'OUTGOING' %}selected{% endif %}>Outgoing</option>
+    </select>
+    <select name="status" class="form-select" style="width:150px;">
+      <option value="">All Status</option>
+      <option value="PAID" {% if request.GET.status == 'PAID' %}selected{% endif %}>Paid</option>
+      <option value="PENDING" {% if request.GET.status == 'PENDING' %}selected{% endif %}>Pending</option>
+      <option value="PARTIAL" {% if request.GET.status == 'PARTIAL' %}selected{% endif %}>Partial</option>
+    </select>
+    <button class="btn btn-primary"><i class="fa-solid fa-filter"></i></button>
+  </form>
+  <a href="{% url 'payments:create' %}" class="btn btn-teal"><i class="fa-solid fa-plus me-1"></i>Record Payment</a>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Reference</th><th>Direction</th><th>Linked Order</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        {% for p in payments %}
+        <tr>
+          <td class="fw-semibold">{{ p.reference_no }}</td>
+          <td><span class="badge-status {% if p.direction == 'INCOMING' %}bg-soft-success{% else %}bg-soft-navy{% endif %}">{{ p.get_direction_display }}</span></td>
+          <td>{% if p.import_order %}<a href="{% url 'imports:detail' p.import_order.pk %}">{{ p.import_order.import_number }}</a>{% elif p.export_order %}<a href="{% url 'exports:detail' p.export_order.pk %}">{{ p.export_order.export_number }}</a>{% else %}—{% endif %}</td>
+          <td>{{ p.amount|currency }} {{ p.currency }}</td>
+          <td>{{ p.get_method_display }}</td>
+          <td><span class="badge-status bg-soft-{{ p.status|badge_class }}">{{ p.get_status_display }}</span></td>
+          <td>{{ p.payment_date }}</td>
+          <td class="text-end">
+            <a href="{% url 'payments:update' p.pk %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>
+            {% if is_owner %}
+            <form action="{% url 'payments:delete' p.pk %}" method="post" class="d-inline confirm-delete" data-item-name="{{ p.reference_no }}">
+              {% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}<tr><td colspan="8" class="text-center text-muted py-4">No payments recorded yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

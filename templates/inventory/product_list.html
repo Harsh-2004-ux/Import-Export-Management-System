@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}Inventory{% endblock %}
+{% block page_title %}Inventory{% endblock %}
+{% block page_subtitle %}{{ products.paginator.count|default:products|length }} products tracked{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <form class="d-flex flex-wrap gap-2" method="get">
+    <input type="text" name="q" value="{{ request.GET.q }}" class="form-control" style="width:220px;" placeholder="Search product / HS code...">
+    <select name="category" class="form-select" style="width:160px;">
+      <option value="">All Categories</option>
+      {% for c in categories %}<option value="{{ c }}" {% if request.GET.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    <select name="status" class="form-select" style="width:150px;">
+      <option value="">All Status</option>
+      <option value="ACTIVE" {% if request.GET.status == 'ACTIVE' %}selected{% endif %}>Active</option>
+      <option value="INACTIVE" {% if request.GET.status == 'INACTIVE' %}selected{% endif %}>Inactive</option>
+      <option value="DISCONTINUED" {% if request.GET.status == 'DISCONTINUED' %}selected{% endif %}>Discontinued</option>
+    </select>
+    <button class="btn btn-primary"><i class="fa-solid fa-filter"></i></button>
+  </form>
+  {% if can_manage %}
+  <a href="{% url 'inventory:create' %}" class="btn btn-teal"><i class="fa-solid fa-plus me-1"></i>Add Product</a>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Product ID</th><th>Name</th><th>Category</th><th>Stock</th><th>Unit Price</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td><a href="{% url 'inventory:detail' p.pk %}" class="fw-semibold">{{ p.product_id }}</a></td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.category }}</td>
+          <td>
+            {{ p.current_stock }} {{ p.get_unit_display }}
+            {% if p.is_low_stock %}<span class="badge-status bg-soft-danger ms-1">Low</span>{% endif %}
+          </td>
+          <td>{{ p.selling_price|floatformat:2 }}</td>
+          <td><span class="badge-status bg-soft-{{ p.status|badge_class }}">{{ p.get_status_display }}</span></td>
+          <td class="text-end">
+            <a href="{% url 'inventory:detail' p.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-eye"></i></a>
+            {% if can_manage %}
+            <a href="{% url 'inventory:update' p.pk %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>
+            {% endif %}
+            {% if is_owner %}
+            <form action="{% url 'inventory:delete' p.pk %}" method="post" class="d-inline confirm-delete" data-item-name="{{ p.name }}">
+              {% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No products found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

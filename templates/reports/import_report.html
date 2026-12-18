@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}Import Report{% endblock %}
+{% block page_title %}Import Report{% endblock %}
+{% block page_subtitle %}All import orders{% endblock %}
+{% block content %}
+{% include 'partials/report_toolbar.html' %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table data-table align-middle mb-0">
+      <thead><tr><th>Import #</th><th>Supplier</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total Cost</th><th>Currency</th><th>Import Date</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+        <tr><td>{{ o.import_number }}</td><td>{{ o.supplier.company_name }}</td><td>{{ o.product.name }}</td><td>{{ o.quantity }}</td>
+          <td>{{ o.price|currency }}</td><td>{{ o.total_cost|currency }}</td><td>{{ o.currency }}</td><td>{{ o.import_date }}</td>
+          <td><span class="badge-status bg-soft-{{ o.payment_status|badge_class }}">{{ o.get_payment_status_display }}</span></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

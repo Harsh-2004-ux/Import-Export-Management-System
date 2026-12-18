@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block page_subtitle %}Generate PDF, Excel and CSV reports{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-4">
+    <a href="{% url 'reports:inventory' %}" class="text-decoration-none">
+      <div class="card p-4 h-100"><div class="icon-wrap bg-soft-navy mb-3" style="width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-boxes-stacked"></i></div>
+      <h6 class="fw-bold">Inventory Report</h6><p class="text-muted small mb-0">Stock levels, values, and status across all products.</p></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'reports:imports' %}" class="text-decoration-none">
+      <div class="card p-4 h-100"><div class="icon-wrap bg-soft-teal mb-3" style="width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-ship"></i></div>
+      <h6 class="fw-bold">Import Report</h6><p class="text-muted small mb-0">All import orders with cost and payment status.</p></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'reports:exports' %}" class="text-decoration-none">
+      <div class="card p-4 h-100"><div class="icon-wrap bg-soft-info mb-3" style="width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-plane-departure"></i></div>
+      <h6 class="fw-bold">Export Report</h6><p class="text-muted small mb-0">All export orders with revenue and payment status.</p></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'reports:payments' %}" class="text-decoration-none">
+      <div class="card p-4 h-100"><div class="icon-wrap bg-soft-amber mb-3" style="width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-money-bill-transfer"></i></div>
+      <h6 class="fw-bold">Payment Report</h6><p class="text-muted small mb-0">Incoming and outgoing payment transactions.</p></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'reports:profit_loss' %}" class="text-decoration-none">
+      <div class="card p-4 h-100"><div class="icon-wrap bg-soft-success mb-3" style="width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-scale-balanced"></i></div>
+      <h6 class="fw-bold">Profit &amp; Loss Report</h6><p class="text-muted small mb-0">Per-product margin analysis.</p></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'reports:monthly' %}" class="text-decoration-none">
+      <div class="card p-4 h-100"><div class="icon-wrap bg-soft-navy mb-3" style="width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-calendar-days"></i></div>
+      <h6 class="fw-bold">Monthly Report</h6><p class="text-muted small mb-0">Month-by-month cost, revenue and profit/loss.</p></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'reports:yearly' %}" class="text-decoration-none">
+      <div class="card p-4 h-100"><div class="icon-wrap bg-soft-danger mb-3" style="width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-calendar"></i></div>
+      <h6 class="fw-bold">Yearly Report</h6><p class="text-muted small mb-0">Year-by-year cost, revenue and profit/loss.</p></div>
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load iems_extras humanize static %}
+{% block title %}Owner Dashboard{% endblock %}
+{% block page_title %}Owner Dashboard{% endblock %}
+{% block page_subtitle %}Full overview of the business, {{ request.user.first_name|default:'Owner' }}{% endblock %}
+
+{% block content %}
+<div id="dashboardData"
+     data-months='{{ chart_months|safe }}'
+     data-imports='{{ chart_imports|safe }}'
+     data-exports='{{ chart_exports|safe }}'
+     data-profit='{{ chart_profit|safe }}'
+     data-top-labels='{{ top_products_labels|safe }}'
+     data-top-values='{{ top_products_values|safe }}'
+     data-payment-labels='{{ payment_status_labels|safe }}'
+     data-payment-values='{{ payment_status_values|safe }}'
+     style="display:none;"></div>
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-navy"><i class="fa-solid fa-ship"></i></div>
+      <div><div class="value">{{ total_imports|currency }}</div><div class="label">Total Imports</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-teal"><i class="fa-solid fa-plane-departure"></i></div>
+      <div><div class="value">{{ total_exports|currency }}</div><div class="label">Total Exports</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-info"><i class="fa-solid fa-warehouse"></i></div>
+      <div><div class="value">{{ inventory_value|currency }}</div><div class="label">Inventory Value</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-success"><i class="fa-solid fa-arrow-trend-up"></i></div>
+      <div><div class="value">{{ profit|currency }}</div><div class="label">Profit</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-danger"><i class="fa-solid fa-arrow-trend-down"></i></div>
+      <div><div class="value">{{ loss|currency }}</div><div class="label">Loss</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-amber"><i class="fa-solid fa-hourglass-half"></i></div>
+      <div><div class="value">{{ pending_payments|currency }}</div><div class="label">Pending Payments</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-success"><i class="fa-solid fa-circle-check"></i></div>
+      <div><div class="value">{{ paid_payments|currency }}</div><div class="label">Paid Payments</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-navy"><i class="fa-solid fa-calendar-day"></i></div>
+      <div><div class="value">{{ today_orders }}</div><div class="label">Today's Orders</div></div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-teal"><i class="fa-solid fa-calendar-days"></i></div>
+      <div><div class="value">{{ monthly_orders }}</div><div class="label">Monthly Orders</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div><div class="value">{{ low_stock_count }}</div><div class="label">Low Stock Items</div></div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-tile"><div class="icon-wrap bg-soft-amber"><i class="fa-solid fa-clipboard-check"></i></div>
+      <div><div class="value">{{ pending_requests_count }}</div><div class="label">Pending Approvals</div></div></div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Monthly Imports vs Exports</h6>
+      <canvas id="importExportChart" height="110"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Payment Status</h6>
+      <canvas id="paymentStatusChart" height="110"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Profit / Loss Trend</h6>
+      <canvas id="profitChart" height="110"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Top Exported Products</h6>
+      <canvas id="topProductsChart" height="110"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Activity & Orders -->
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Recent Activity</h6>
+      <ul class="list-unstyled small mb-0">
+        {% for log in recent_activities %}
+        <li class="d-flex justify-content-between border-bottom py-2">
+          <span><strong>{{ log.username_display }}</strong> {{ log.get_action_display|lower }} {{ log.model_name }}</span>
+          <span class="text-muted">{{ log.timestamp|timesince }} ago</span>
+        </li>
+        {% empty %}
+        <li class="text-muted py-2">No activity yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold mb-3">Recent Import &amp; Export Orders</h6>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Type</th><th>Number</th><th>Product</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for o in recent_imports %}
+            <tr><td><span class="badge-status bg-soft-navy">Import</span></td><td>{{ o.import_number }}</td><td>{{ o.product.name }}</td><td>{{ o.total_cost|currency }}</td>
+              <td><span class="badge-status bg-soft-{{ o.payment_status|badge_class }}">{{ o.get_payment_status_display }}</span></td></tr>
+            {% endfor %}
+            {% for o in recent_exports %}
+            <tr><td><span class="badge-status bg-soft-teal">Export</span></td><td>{{ o.export_number }}</td><td>{{ o.product.name }}</td><td>{{ o.total_price|currency }}</td>
+              <td><span class="badge-status bg-soft-{{ o.payment_status|badge_class }}">{{ o.get_payment_status_display }}</span></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard-charts.js' %}"></script>
+{% endblock %}

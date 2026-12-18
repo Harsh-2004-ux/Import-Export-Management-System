@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}{{ period|title }} Report{% endblock %}
+{% block page_title %}{{ period|title }} Report{% endblock %}
+{% block page_subtitle %}Cost, revenue and profit/loss by {{ period|slice:':-2' }}{% endblock %}
+{% block content %}
+{% include 'partials/report_toolbar.html' %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table data-table align-middle mb-0">
+      <thead><tr>{% for h in header %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

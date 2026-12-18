@@ -1,0 +1,2866 @@
+[
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$THRoQoIG2lLqQxo1H6UiDV$jYZFeJAacP5iQhPQl7ZI4DSoZtu8XdbCQnzJETuT52g=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "owner@",
+    "first_name": "System",
+    "last_name": "Owner",
+    "email": "owner@iems.local",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-03T11:38:29.190Z",
+    "role": "OWNER",
+    "phone": "",
+    "photo": "",
+    "is_active_employee": true,
+    "created_at": "2026-08-03T11:38:29.494Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$SecdnGAQl96i7qjWs6XeYQ$h/UMP+ntxIVhJ//zOfECO7RjwKVMEeoUhmY70DC1mKY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "manager1",
+    "first_name": "Amelia",
+    "last_name": "Cross",
+    "email": "manager1@iems.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-03T11:38:30.174Z",
+    "role": "MANAGER",
+    "phone": "+1-202-555-0143",
+    "photo": "",
+    "is_active_employee": true,
+    "created_at": "2026-08-03T11:38:30.175Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$kLqgN3Nzs9a9R3CMPQYWzu$E4c/IByNMdrtmEIkS3Q9mruE0Xd+aeEZPjudc8lTIE4=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "employee1",
+    "first_name": "Ravi",
+    "last_name": "Shah",
+    "email": "employee1@iems.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-03T11:38:30.480Z",
+    "role": "EMPLOYEE",
+    "phone": "+91-98765-43210",
+    "photo": "",
+    "is_active_employee": true,
+    "created_at": "2026-08-03T11:38:30.480Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$Vx4XtmGGfQospPZq89EjVs$kcubxQp9swuPDHoZJuX3SqyhF4oqoqNh7R9hLtnvhjM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "employee2",
+    "first_name": "Sara",
+    "last_name": "Malik",
+    "email": "employee2@iems.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-03T11:38:30.780Z",
+    "role": "EMPLOYEE",
+    "phone": "+91-98765-11223",
+    "photo": "",
+    "is_active_employee": true,
+    "created_at": "2026-08-03T11:38:30.780Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "suppliers.supplier",
+  "pk": 1,
+  "fields": {
+    "company_name": "Shenzhen Electro Manufacturing Co.",
+    "owner_name": "Li Wei",
+    "phone": "+00-000-0000",
+    "email": "li@shenzhen.com",
+    "country": "China",
+    "address": "Industrial Zone, China",
+    "gst_vat": "GST783313",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.077Z",
+    "updated_at": "2026-08-03T11:38:31.077Z"
+  }
+},
+{
+  "model": "suppliers.supplier",
+  "pk": 2,
+  "fields": {
+    "company_name": "Global Textile Traders Ltd.",
+    "owner_name": "Amir Khan",
+    "phone": "+00-000-0000",
+    "email": "amir@global.com",
+    "country": "Bangladesh",
+    "address": "Industrial Zone, Bangladesh",
+    "gst_vat": "GST883625",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.078Z",
+    "updated_at": "2026-08-03T11:38:31.078Z"
+  }
+},
+{
+  "model": "suppliers.supplier",
+  "pk": 3,
+  "fields": {
+    "company_name": "Rhineland Machine Parts GmbH",
+    "owner_name": "Hans Mueller",
+    "phone": "+00-000-0000",
+    "email": "hans@rhineland.com",
+    "country": "Germany",
+    "address": "Industrial Zone, Germany",
+    "gst_vat": "GST664628",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.079Z",
+    "updated_at": "2026-08-03T11:38:31.079Z"
+  }
+},
+{
+  "model": "suppliers.supplier",
+  "pk": 4,
+  "fields": {
+    "company_name": "Anatolia Foods Export Co.",
+    "owner_name": "Emre Yildiz",
+    "phone": "+00-000-0000",
+    "email": "emre@anatolia.com",
+    "country": "Turkey",
+    "address": "Industrial Zone, Turkey",
+    "gst_vat": "GST611028",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.079Z",
+    "updated_at": "2026-08-03T11:38:31.079Z"
+  }
+},
+{
+  "model": "suppliers.supplier",
+  "pk": 5,
+  "fields": {
+    "company_name": "Pacific Timber & Lumber Inc.",
+    "owner_name": "John Reyes",
+    "phone": "+00-000-0000",
+    "email": "john@pacific.com",
+    "country": "Philippines",
+    "address": "Industrial Zone, Philippines",
+    "gst_vat": "GST307359",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.080Z",
+    "updated_at": "2026-08-03T11:38:31.080Z"
+  }
+},
+{
+  "model": "customers.customer",
+  "pk": 1,
+  "fields": {
+    "company_name": "Meridian Retail Group",
+    "owner_name": "Sophia Bennett",
+    "phone": "+00-000-0000",
+    "email": "sophia@meridian.com",
+    "country": "United States",
+    "address": "Business Bay, United States",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.081Z",
+    "updated_at": "2026-08-03T11:38:31.081Z"
+  }
+},
+{
+  "model": "customers.customer",
+  "pk": 2,
+  "fields": {
+    "company_name": "Nordic Home Essentials AB",
+    "owner_name": "Erik Johansson",
+    "phone": "+00-000-0000",
+    "email": "erik@nordic.com",
+    "country": "Sweden",
+    "address": "Business Bay, Sweden",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.082Z",
+    "updated_at": "2026-08-03T11:38:31.082Z"
+  }
+},
+{
+  "model": "customers.customer",
+  "pk": 3,
+  "fields": {
+    "company_name": "Al Fahad Trading LLC",
+    "owner_name": "Yousef Al Fahad",
+    "phone": "+00-000-0000",
+    "email": "yousef@al.com",
+    "country": "United Arab Emirates",
+    "address": "Business Bay, United Arab Emirates",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.083Z",
+    "updated_at": "2026-08-03T11:38:31.083Z"
+  }
+},
+{
+  "model": "customers.customer",
+  "pk": 4,
+  "fields": {
+    "company_name": "Sakura Import Co.",
+    "owner_name": "Yuki Tanaka",
+    "phone": "+00-000-0000",
+    "email": "yuki@sakura.com",
+    "country": "Japan",
+    "address": "Business Bay, Japan",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.084Z",
+    "updated_at": "2026-08-03T11:38:31.084Z"
+  }
+},
+{
+  "model": "customers.customer",
+  "pk": 5,
+  "fields": {
+    "company_name": "Cape Trading Partners",
+    "owner_name": "Thabo Nkosi",
+    "phone": "+00-000-0000",
+    "email": "thabo@cape.com",
+    "country": "South Africa",
+    "address": "Business Bay, South Africa",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.085Z",
+    "updated_at": "2026-08-03T11:38:31.085Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 1,
+  "fields": {
+    "product_id": "PRD-00001",
+    "name": "Bluetooth Wireless Earbuds",
+    "category": "Electronics",
+    "hs_code": "8518.30",
+    "unit": "PCS",
+    "purchase_price": "8.50",
+    "selling_price": "18.00",
+    "supplier": 5,
+    "country": "Bangladesh",
+    "warehouse": "Warehouse A",
+    "minimum_stock": 50,
+    "current_stock": 500,
+    "description": "Bluetooth Wireless Earbuds sourced for international trade.",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.087Z",
+    "updated_at": "2026-08-03T11:38:31.087Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 2,
+  "fields": {
+    "product_id": "PRD-00002",
+    "name": "Cotton Bedsheet Set (Queen)",
+    "category": "Textiles",
+    "hs_code": "6302.31",
+    "unit": "SET",
+    "purchase_price": "6.20",
+    "selling_price": "14.50",
+    "supplier": 2,
+    "country": "Philippines",
+    "warehouse": "Warehouse B",
+    "minimum_stock": 100,
+    "current_stock": 800,
+    "description": "Cotton Bedsheet Set (Queen) sourced for international trade.",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.089Z",
+    "updated_at": "2026-08-03T11:38:31.089Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 3,
+  "fields": {
+    "product_id": "PRD-00003",
+    "name": "CNC Precision Gear Assembly",
+    "category": "Machinery",
+    "hs_code": "8483.40",
+    "unit": "PCS",
+    "purchase_price": "42.00",
+    "selling_price": "78.00",
+    "supplier": 3,
+    "country": "Philippines",
+    "warehouse": "Warehouse A",
+    "minimum_stock": 20,
+    "current_stock": 120,
+    "description": "CNC Precision Gear Assembly sourced for international trade.",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.092Z",
+    "updated_at": "2026-08-03T11:38:31.092Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 4,
+  "fields": {
+    "product_id": "PRD-00004",
+    "name": "Dried Apricot Premium Grade",
+    "category": "Food & Beverage",
+    "hs_code": "0813.10",
+    "unit": "KG",
+    "purchase_price": "3.10",
+    "selling_price": "6.40",
+    "supplier": 5,
+    "country": "Philippines",
+    "warehouse": "Warehouse C",
+    "minimum_stock": 200,
+    "current_stock": 2000,
+    "description": "Dried Apricot Premium Grade sourced for international trade.",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.093Z",
+    "updated_at": "2026-08-03T11:38:31.093Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 5,
+  "fields": {
+    "product_id": "PRD-00005",
+    "name": "Teak Wood Plank (2m)",
+    "category": "Timber",
+    "hs_code": "4407.29",
+    "unit": "PCS",
+    "purchase_price": "15.00",
+    "selling_price": "27.50",
+    "supplier": 2,
+    "country": "China",
+    "warehouse": "Warehouse A",
+    "minimum_stock": 40,
+    "current_stock": 300,
+    "description": "Teak Wood Plank (2m) sourced for international trade.",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.095Z",
+    "updated_at": "2026-08-03T11:38:31.095Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 6,
+  "fields": {
+    "product_id": "PRD-00006",
+    "name": "LED Smart Bulb 9W",
+    "category": "Electronics",
+    "hs_code": "8539.50",
+    "unit": "PCS",
+    "purchase_price": "1.80",
+    "selling_price": "4.20",
+    "supplier": 2,
+    "country": "Bangladesh",
+    "warehouse": "Warehouse B",
+    "minimum_stock": 150,
+    "current_stock": 1500,
+    "description": "LED Smart Bulb 9W sourced for international trade.",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.096Z",
+    "updated_at": "2026-08-03T11:38:31.096Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 7,
+  "fields": {
+    "product_id": "PRD-00007",
+    "name": "Organic Cotton T-Shirt",
+    "category": "Textiles",
+    "hs_code": "6109.10",
+    "unit": "PCS",
+    "purchase_price": "2.40",
+    "selling_price": "5.90",
+    "supplier": 4,
+    "country": "Germany",
+    "warehouse": "Warehouse C",
+    "minimum_stock": 300,
+    "current_stock": 3000,
+    "description": "Organic Cotton T-Shirt sourced for international trade.",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.097Z",
+    "updated_at": "2026-08-03T11:38:31.097Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 8,
+  "fields": {
+    "product_id": "PRD-00008",
+    "name": "Steel Bearing Unit",
+    "category": "Machinery",
+    "hs_code": "8482.10",
+    "unit": "PCS",
+    "purchase_price": "5.60",
+    "selling_price": "11.00",
+    "supplier": 1,
+    "country": "Turkey",
+    "warehouse": "Warehouse C",
+    "minimum_stock": 80,
+    "current_stock": 900,
+    "description": "Steel Bearing Unit sourced for international trade.",
+    "status": "ACTIVE",
+    "created_at": "2026-08-03T11:38:31.099Z",
+    "updated_at": "2026-08-03T11:38:31.099Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 1,
+  "fields": {
+    "import_number": "IMP-00001",
+    "supplier": 4,
+    "supplier_owner": "Emre Yildiz",
+    "country": "Turkey",
+    "invoice_number": "INV-75047",
+    "container_number": "CTNR-4638",
+    "shipping_company": "Maersk Line",
+    "product": 7,
+    "quantity": 131,
+    "price": "2.40",
+    "total_cost": "314.40",
+    "currency": "USD",
+    "import_date": "2026-07-03",
+    "arrival_date": "2026-07-26",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.100Z",
+    "updated_at": "2026-08-03T11:38:31.100Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 2,
+  "fields": {
+    "import_number": "IMP-00002",
+    "supplier": 2,
+    "supplier_owner": "Amir Khan",
+    "country": "Bangladesh",
+    "invoice_number": "INV-18663",
+    "container_number": "CTNR-3959",
+    "shipping_company": "CMA CGM",
+    "product": 5,
+    "quantity": 134,
+    "price": "15.00",
+    "total_cost": "2010.00",
+    "currency": "USD",
+    "import_date": "2026-07-22",
+    "arrival_date": "2026-08-01",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.103Z",
+    "updated_at": "2026-08-03T11:38:31.103Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 3,
+  "fields": {
+    "import_number": "IMP-00003",
+    "supplier": 3,
+    "supplier_owner": "Hans Mueller",
+    "country": "Germany",
+    "invoice_number": "INV-77117",
+    "container_number": "CTNR-7258",
+    "shipping_company": "CMA CGM",
+    "product": 3,
+    "quantity": 264,
+    "price": "42.00",
+    "total_cost": "11088.00",
+    "currency": "USD",
+    "import_date": "2026-08-04",
+    "arrival_date": "2026-08-18",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.105Z",
+    "updated_at": "2026-08-03T11:38:31.105Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 4,
+  "fields": {
+    "import_number": "IMP-00004",
+    "supplier": 3,
+    "supplier_owner": "Hans Mueller",
+    "country": "Germany",
+    "invoice_number": "INV-93819",
+    "container_number": "CTNR-2624",
+    "shipping_company": "Maersk Line",
+    "product": 3,
+    "quantity": 176,
+    "price": "42.00",
+    "total_cost": "7392.00",
+    "currency": "USD",
+    "import_date": "2026-05-28",
+    "arrival_date": "2026-06-24",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.107Z",
+    "updated_at": "2026-08-03T11:38:31.107Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 5,
+  "fields": {
+    "import_number": "IMP-00005",
+    "supplier": 2,
+    "supplier_owner": "Amir Khan",
+    "country": "Bangladesh",
+    "invoice_number": "INV-70618",
+    "container_number": "CTNR-1595",
+    "shipping_company": "Maersk Line",
+    "product": 2,
+    "quantity": 58,
+    "price": "6.20",
+    "total_cost": "359.60",
+    "currency": "USD",
+    "import_date": "2026-04-25",
+    "arrival_date": "2026-05-06",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.109Z",
+    "updated_at": "2026-08-03T11:38:31.109Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 6,
+  "fields": {
+    "import_number": "IMP-00006",
+    "supplier": 2,
+    "supplier_owner": "Amir Khan",
+    "country": "Bangladesh",
+    "invoice_number": "INV-29118",
+    "container_number": "CTNR-5556",
+    "shipping_company": "Maersk Line",
+    "product": 2,
+    "quantity": 253,
+    "price": "6.20",
+    "total_cost": "1568.60",
+    "currency": "USD",
+    "import_date": "2026-05-29",
+    "arrival_date": "2026-06-10",
+    "payment_status": "PENDING",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.111Z",
+    "updated_at": "2026-08-03T11:38:31.111Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 7,
+  "fields": {
+    "import_number": "IMP-00007",
+    "supplier": 3,
+    "supplier_owner": "Hans Mueller",
+    "country": "Germany",
+    "invoice_number": "INV-85447",
+    "container_number": "CTNR-3505",
+    "shipping_company": "Evergreen Marine",
+    "product": 3,
+    "quantity": 190,
+    "price": "42.00",
+    "total_cost": "7980.00",
+    "currency": "USD",
+    "import_date": "2026-03-20",
+    "arrival_date": "2026-04-12",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.112Z",
+    "updated_at": "2026-08-03T11:38:31.112Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 8,
+  "fields": {
+    "import_number": "IMP-00008",
+    "supplier": 1,
+    "supplier_owner": "Li Wei",
+    "country": "China",
+    "invoice_number": "INV-30614",
+    "container_number": "CTNR-1664",
+    "shipping_company": "Evergreen Marine",
+    "product": 8,
+    "quantity": 254,
+    "price": "5.60",
+    "total_cost": "1422.40",
+    "currency": "USD",
+    "import_date": "2026-05-19",
+    "arrival_date": "2026-06-15",
+    "payment_status": "PARTIAL",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.115Z",
+    "updated_at": "2026-08-03T11:38:31.115Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 9,
+  "fields": {
+    "import_number": "IMP-00009",
+    "supplier": 5,
+    "supplier_owner": "John Reyes",
+    "country": "Philippines",
+    "invoice_number": "INV-17713",
+    "container_number": "CTNR-6687",
+    "shipping_company": "Maersk Line",
+    "product": 4,
+    "quantity": 276,
+    "price": "3.10",
+    "total_cost": "855.60",
+    "currency": "USD",
+    "import_date": "2026-07-06",
+    "arrival_date": "2026-07-20",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.116Z",
+    "updated_at": "2026-08-03T11:38:31.116Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 10,
+  "fields": {
+    "import_number": "IMP-00010",
+    "supplier": 5,
+    "supplier_owner": "John Reyes",
+    "country": "Philippines",
+    "invoice_number": "INV-36688",
+    "container_number": "CTNR-8750",
+    "shipping_company": "MSC",
+    "product": 1,
+    "quantity": 63,
+    "price": "8.50",
+    "total_cost": "535.50",
+    "currency": "USD",
+    "import_date": "2026-05-25",
+    "arrival_date": "2026-06-15",
+    "payment_status": "PENDING",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.118Z",
+    "updated_at": "2026-08-03T11:38:31.118Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 11,
+  "fields": {
+    "import_number": "IMP-00011",
+    "supplier": 3,
+    "supplier_owner": "Hans Mueller",
+    "country": "Germany",
+    "invoice_number": "INV-95311",
+    "container_number": "CTNR-1469",
+    "shipping_company": "Evergreen Marine",
+    "product": 3,
+    "quantity": 65,
+    "price": "42.00",
+    "total_cost": "2730.00",
+    "currency": "USD",
+    "import_date": "2026-06-05",
+    "arrival_date": "2026-06-29",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.119Z",
+    "updated_at": "2026-08-03T11:38:31.119Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 12,
+  "fields": {
+    "import_number": "IMP-00012",
+    "supplier": 4,
+    "supplier_owner": "Emre Yildiz",
+    "country": "Turkey",
+    "invoice_number": "INV-46383",
+    "container_number": "CTNR-4043",
+    "shipping_company": "CMA CGM",
+    "product": 7,
+    "quantity": 159,
+    "price": "2.40",
+    "total_cost": "381.60",
+    "currency": "USD",
+    "import_date": "2026-03-31",
+    "arrival_date": "2026-04-30",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.121Z",
+    "updated_at": "2026-08-03T11:38:31.121Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 13,
+  "fields": {
+    "import_number": "IMP-00013",
+    "supplier": 5,
+    "supplier_owner": "John Reyes",
+    "country": "Philippines",
+    "invoice_number": "INV-27314",
+    "container_number": "CTNR-1740",
+    "shipping_company": "Maersk Line",
+    "product": 4,
+    "quantity": 322,
+    "price": "3.10",
+    "total_cost": "998.20",
+    "currency": "USD",
+    "import_date": "2026-04-12",
+    "arrival_date": "2026-04-24",
+    "payment_status": "PARTIAL",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.123Z",
+    "updated_at": "2026-08-03T11:38:31.123Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 14,
+  "fields": {
+    "import_number": "IMP-00014",
+    "supplier": 5,
+    "supplier_owner": "John Reyes",
+    "country": "Philippines",
+    "invoice_number": "INV-15313",
+    "container_number": "CTNR-6052",
+    "shipping_company": "Maersk Line",
+    "product": 4,
+    "quantity": 218,
+    "price": "3.10",
+    "total_cost": "675.80",
+    "currency": "USD",
+    "import_date": "2026-07-11",
+    "arrival_date": "2026-07-23",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.124Z",
+    "updated_at": "2026-08-03T11:38:31.124Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 15,
+  "fields": {
+    "import_number": "IMP-00015",
+    "supplier": 2,
+    "supplier_owner": "Amir Khan",
+    "country": "Bangladesh",
+    "invoice_number": "INV-57388",
+    "container_number": "CTNR-8969",
+    "shipping_company": "CMA CGM",
+    "product": 5,
+    "quantity": 23,
+    "price": "15.00",
+    "total_cost": "345.00",
+    "currency": "USD",
+    "import_date": "2026-05-10",
+    "arrival_date": "2026-05-27",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.126Z",
+    "updated_at": "2026-08-03T11:38:31.126Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 16,
+  "fields": {
+    "import_number": "IMP-00016",
+    "supplier": 5,
+    "supplier_owner": "John Reyes",
+    "country": "Philippines",
+    "invoice_number": "INV-87765",
+    "container_number": "CTNR-9241",
+    "shipping_company": "Evergreen Marine",
+    "product": 1,
+    "quantity": 281,
+    "price": "8.50",
+    "total_cost": "2388.50",
+    "currency": "USD",
+    "import_date": "2026-07-28",
+    "arrival_date": "2026-08-27",
+    "payment_status": "PARTIAL",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.128Z",
+    "updated_at": "2026-08-03T11:38:31.128Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 17,
+  "fields": {
+    "import_number": "IMP-00017",
+    "supplier": 5,
+    "supplier_owner": "John Reyes",
+    "country": "Philippines",
+    "invoice_number": "INV-84176",
+    "container_number": "CTNR-4569",
+    "shipping_company": "CMA CGM",
+    "product": 4,
+    "quantity": 280,
+    "price": "3.10",
+    "total_cost": "868.00",
+    "currency": "USD",
+    "import_date": "2026-03-19",
+    "arrival_date": "2026-04-13",
+    "payment_status": "PENDING",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.129Z",
+    "updated_at": "2026-08-03T11:38:31.129Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 18,
+  "fields": {
+    "import_number": "IMP-00018",
+    "supplier": 4,
+    "supplier_owner": "Emre Yildiz",
+    "country": "Turkey",
+    "invoice_number": "INV-50514",
+    "container_number": "CTNR-2562",
+    "shipping_company": "MSC",
+    "product": 7,
+    "quantity": 258,
+    "price": "2.40",
+    "total_cost": "619.20",
+    "currency": "USD",
+    "import_date": "2026-05-19",
+    "arrival_date": "2026-06-11",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.130Z",
+    "updated_at": "2026-08-03T11:38:31.130Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 19,
+  "fields": {
+    "import_number": "IMP-00019",
+    "supplier": 5,
+    "supplier_owner": "John Reyes",
+    "country": "Philippines",
+    "invoice_number": "INV-45228",
+    "container_number": "CTNR-8825",
+    "shipping_company": "CMA CGM",
+    "product": 4,
+    "quantity": 342,
+    "price": "3.10",
+    "total_cost": "1060.20",
+    "currency": "USD",
+    "import_date": "2026-06-22",
+    "arrival_date": "2026-07-03",
+    "payment_status": "PENDING",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.132Z",
+    "updated_at": "2026-08-03T11:38:31.132Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 20,
+  "fields": {
+    "import_number": "IMP-00020",
+    "supplier": 1,
+    "supplier_owner": "Li Wei",
+    "country": "China",
+    "invoice_number": "INV-32541",
+    "container_number": "CTNR-7459",
+    "shipping_company": "Evergreen Marine",
+    "product": 8,
+    "quantity": 101,
+    "price": "5.60",
+    "total_cost": "565.60",
+    "currency": "USD",
+    "import_date": "2026-03-19",
+    "arrival_date": "2026-04-05",
+    "payment_status": "PENDING",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.133Z",
+    "updated_at": "2026-08-03T11:38:31.133Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 21,
+  "fields": {
+    "import_number": "IMP-00021",
+    "supplier": 1,
+    "supplier_owner": "Li Wei",
+    "country": "China",
+    "invoice_number": "INV-89737",
+    "container_number": "CTNR-7333",
+    "shipping_company": "Evergreen Marine",
+    "product": 8,
+    "quantity": 284,
+    "price": "5.60",
+    "total_cost": "1590.40",
+    "currency": "USD",
+    "import_date": "2026-03-30",
+    "arrival_date": "2026-04-09",
+    "payment_status": "PARTIAL",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.134Z",
+    "updated_at": "2026-08-03T11:38:31.134Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 22,
+  "fields": {
+    "import_number": "IMP-00022",
+    "supplier": 3,
+    "supplier_owner": "Hans Mueller",
+    "country": "Germany",
+    "invoice_number": "INV-39593",
+    "container_number": "CTNR-1441",
+    "shipping_company": "Maersk Line",
+    "product": 3,
+    "quantity": 355,
+    "price": "42.00",
+    "total_cost": "14910.00",
+    "currency": "USD",
+    "import_date": "2026-03-08",
+    "arrival_date": "2026-03-28",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.135Z",
+    "updated_at": "2026-08-03T11:38:31.135Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 23,
+  "fields": {
+    "import_number": "IMP-00023",
+    "supplier": 5,
+    "supplier_owner": "John Reyes",
+    "country": "Philippines",
+    "invoice_number": "INV-66802",
+    "container_number": "CTNR-8096",
+    "shipping_company": "Maersk Line",
+    "product": 4,
+    "quantity": 156,
+    "price": "3.10",
+    "total_cost": "483.60",
+    "currency": "USD",
+    "import_date": "2026-06-07",
+    "arrival_date": "2026-06-29",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.137Z",
+    "updated_at": "2026-08-03T11:38:31.137Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 24,
+  "fields": {
+    "import_number": "IMP-00024",
+    "supplier": 3,
+    "supplier_owner": "Hans Mueller",
+    "country": "Germany",
+    "invoice_number": "INV-63500",
+    "container_number": "CTNR-6415",
+    "shipping_company": "CMA CGM",
+    "product": 3,
+    "quantity": 154,
+    "price": "42.00",
+    "total_cost": "6468.00",
+    "currency": "USD",
+    "import_date": "2026-06-16",
+    "arrival_date": "2026-07-07",
+    "payment_status": "PENDING",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.139Z",
+    "updated_at": "2026-08-03T11:38:31.139Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 25,
+  "fields": {
+    "import_number": "IMP-00025",
+    "supplier": 2,
+    "supplier_owner": "Amir Khan",
+    "country": "Bangladesh",
+    "invoice_number": "INV-13974",
+    "container_number": "CTNR-1693",
+    "shipping_company": "CMA CGM",
+    "product": 5,
+    "quantity": 29,
+    "price": "15.00",
+    "total_cost": "435.00",
+    "currency": "USD",
+    "import_date": "2026-07-08",
+    "arrival_date": "2026-07-31",
+    "payment_status": "PARTIAL",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.140Z",
+    "updated_at": "2026-08-03T11:38:31.140Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 26,
+  "fields": {
+    "import_number": "IMP-00026",
+    "supplier": 2,
+    "supplier_owner": "Amir Khan",
+    "country": "Bangladesh",
+    "invoice_number": "INV-62138",
+    "container_number": "CTNR-1839",
+    "shipping_company": "Maersk Line",
+    "product": 5,
+    "quantity": 125,
+    "price": "15.00",
+    "total_cost": "1875.00",
+    "currency": "USD",
+    "import_date": "2026-07-17",
+    "arrival_date": "2026-08-09",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.141Z",
+    "updated_at": "2026-08-03T11:38:31.141Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 27,
+  "fields": {
+    "import_number": "IMP-00027",
+    "supplier": 1,
+    "supplier_owner": "Li Wei",
+    "country": "China",
+    "invoice_number": "INV-14330",
+    "container_number": "CTNR-2328",
+    "shipping_company": "CMA CGM",
+    "product": 8,
+    "quantity": 357,
+    "price": "5.60",
+    "total_cost": "1999.20",
+    "currency": "USD",
+    "import_date": "2026-07-13",
+    "arrival_date": "2026-08-04",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.143Z",
+    "updated_at": "2026-08-03T11:38:31.143Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 28,
+  "fields": {
+    "import_number": "IMP-00028",
+    "supplier": 5,
+    "supplier_owner": "John Reyes",
+    "country": "Philippines",
+    "invoice_number": "INV-99193",
+    "container_number": "CTNR-7954",
+    "shipping_company": "MSC",
+    "product": 4,
+    "quantity": 44,
+    "price": "3.10",
+    "total_cost": "136.40",
+    "currency": "USD",
+    "import_date": "2026-06-27",
+    "arrival_date": "2026-07-20",
+    "payment_status": "PENDING",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.145Z",
+    "updated_at": "2026-08-03T11:38:31.145Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 29,
+  "fields": {
+    "import_number": "IMP-00029",
+    "supplier": 1,
+    "supplier_owner": "Li Wei",
+    "country": "China",
+    "invoice_number": "INV-74651",
+    "container_number": "CTNR-3420",
+    "shipping_company": "CMA CGM",
+    "product": 8,
+    "quantity": 262,
+    "price": "5.60",
+    "total_cost": "1467.20",
+    "currency": "USD",
+    "import_date": "2026-04-30",
+    "arrival_date": "2026-05-23",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.146Z",
+    "updated_at": "2026-08-03T11:38:31.146Z"
+  }
+},
+{
+  "model": "imports.importorder",
+  "pk": 30,
+  "fields": {
+    "import_number": "IMP-00030",
+    "supplier": 3,
+    "supplier_owner": "Hans Mueller",
+    "country": "Germany",
+    "invoice_number": "INV-13493",
+    "container_number": "CTNR-1182",
+    "shipping_company": "CMA CGM",
+    "product": 3,
+    "quantity": 196,
+    "price": "42.00",
+    "total_cost": "8232.00",
+    "currency": "USD",
+    "import_date": "2026-04-09",
+    "arrival_date": "2026-04-20",
+    "payment_status": "PAID",
+    "remark": "",
+    "document_upload": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.148Z",
+    "updated_at": "2026-08-03T11:38:31.148Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 1,
+  "fields": {
+    "export_number": "EXP-00001",
+    "customer": 2,
+    "owner_name": "Erik Johansson",
+    "country": "Sweden",
+    "product": 7,
+    "quantity": 92,
+    "selling_price": "5.90",
+    "total_price": "542.80",
+    "shipment_date": "2026-03-11",
+    "expected_delivery": "2026-03-29",
+    "payment_status": "PAID",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK843551",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.150Z",
+    "updated_at": "2026-08-03T11:38:31.150Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 2,
+  "fields": {
+    "export_number": "EXP-00002",
+    "customer": 2,
+    "owner_name": "Erik Johansson",
+    "country": "Sweden",
+    "product": 8,
+    "quantity": 188,
+    "selling_price": "11.00",
+    "total_price": "2068.00",
+    "shipment_date": "2026-06-27",
+    "expected_delivery": "2026-07-14",
+    "payment_status": "PARTIAL",
+    "shipping_company": "DHL Global Forwarding",
+    "tracking_number": "TRK279993",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.153Z",
+    "updated_at": "2026-08-03T11:38:31.153Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 3,
+  "fields": {
+    "export_number": "EXP-00003",
+    "customer": 4,
+    "owner_name": "Yuki Tanaka",
+    "country": "Japan",
+    "product": 4,
+    "quantity": 106,
+    "selling_price": "6.40",
+    "total_price": "678.40",
+    "shipment_date": "2026-07-11",
+    "expected_delivery": "2026-08-01",
+    "payment_status": "PENDING",
+    "shipping_company": "DHL Global Forwarding",
+    "tracking_number": "TRK267000",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.154Z",
+    "updated_at": "2026-08-03T11:38:31.154Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 4,
+  "fields": {
+    "export_number": "EXP-00004",
+    "customer": 1,
+    "owner_name": "Sophia Bennett",
+    "country": "United States",
+    "product": 1,
+    "quantity": 64,
+    "selling_price": "18.00",
+    "total_price": "1152.00",
+    "shipment_date": "2026-04-04",
+    "expected_delivery": "2026-04-29",
+    "payment_status": "PARTIAL",
+    "shipping_company": "Kuehne+Nagel",
+    "tracking_number": "TRK801997",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.155Z",
+    "updated_at": "2026-08-03T11:38:31.155Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 5,
+  "fields": {
+    "export_number": "EXP-00005",
+    "customer": 2,
+    "owner_name": "Erik Johansson",
+    "country": "Sweden",
+    "product": 2,
+    "quantity": 148,
+    "selling_price": "14.50",
+    "total_price": "2146.00",
+    "shipment_date": "2026-06-27",
+    "expected_delivery": "2026-07-10",
+    "payment_status": "PAID",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK824533",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.156Z",
+    "updated_at": "2026-08-03T11:38:31.156Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 6,
+  "fields": {
+    "export_number": "EXP-00006",
+    "customer": 2,
+    "owner_name": "Erik Johansson",
+    "country": "Sweden",
+    "product": 4,
+    "quantity": 107,
+    "selling_price": "6.40",
+    "total_price": "684.80",
+    "shipment_date": "2026-03-16",
+    "expected_delivery": "2026-03-29",
+    "payment_status": "PAID",
+    "shipping_company": "Kuehne+Nagel",
+    "tracking_number": "TRK249501",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.158Z",
+    "updated_at": "2026-08-03T11:38:31.158Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 7,
+  "fields": {
+    "export_number": "EXP-00007",
+    "customer": 1,
+    "owner_name": "Sophia Bennett",
+    "country": "United States",
+    "product": 1,
+    "quantity": 69,
+    "selling_price": "18.00",
+    "total_price": "1242.00",
+    "shipment_date": "2026-04-12",
+    "expected_delivery": "2026-04-24",
+    "payment_status": "PAID",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK891214",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.159Z",
+    "updated_at": "2026-08-03T11:38:31.159Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 8,
+  "fields": {
+    "export_number": "EXP-00008",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 3,
+    "quantity": 158,
+    "selling_price": "78.00",
+    "total_price": "12324.00",
+    "shipment_date": "2026-04-26",
+    "expected_delivery": "2026-05-12",
+    "payment_status": "PAID",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK343612",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.161Z",
+    "updated_at": "2026-08-03T11:38:31.161Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 9,
+  "fields": {
+    "export_number": "EXP-00009",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 5,
+    "quantity": 120,
+    "selling_price": "27.50",
+    "total_price": "3300.00",
+    "shipment_date": "2026-08-15",
+    "expected_delivery": "2026-09-03",
+    "payment_status": "PENDING",
+    "shipping_company": "DHL Global Forwarding",
+    "tracking_number": "TRK778301",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.163Z",
+    "updated_at": "2026-08-03T11:38:31.163Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 10,
+  "fields": {
+    "export_number": "EXP-00010",
+    "customer": 1,
+    "owner_name": "Sophia Bennett",
+    "country": "United States",
+    "product": 6,
+    "quantity": 182,
+    "selling_price": "4.20",
+    "total_price": "764.40",
+    "shipment_date": "2026-04-18",
+    "expected_delivery": "2026-05-09",
+    "payment_status": "PENDING",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK846386",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.164Z",
+    "updated_at": "2026-08-03T11:38:31.164Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 11,
+  "fields": {
+    "export_number": "EXP-00011",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 6,
+    "quantity": 91,
+    "selling_price": "4.20",
+    "total_price": "382.20",
+    "shipment_date": "2026-07-23",
+    "expected_delivery": "2026-08-03",
+    "payment_status": "PARTIAL",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK963827",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.165Z",
+    "updated_at": "2026-08-03T11:38:31.165Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 12,
+  "fields": {
+    "export_number": "EXP-00012",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 7,
+    "quantity": 137,
+    "selling_price": "5.90",
+    "total_price": "808.30",
+    "shipment_date": "2026-07-08",
+    "expected_delivery": "2026-07-21",
+    "payment_status": "PARTIAL",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK119061",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.166Z",
+    "updated_at": "2026-08-03T11:38:31.166Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 13,
+  "fields": {
+    "export_number": "EXP-00013",
+    "customer": 1,
+    "owner_name": "Sophia Bennett",
+    "country": "United States",
+    "product": 2,
+    "quantity": 117,
+    "selling_price": "14.50",
+    "total_price": "1696.50",
+    "shipment_date": "2026-05-14",
+    "expected_delivery": "2026-05-31",
+    "payment_status": "PAID",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK920774",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.167Z",
+    "updated_at": "2026-08-03T11:38:31.167Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 14,
+  "fields": {
+    "export_number": "EXP-00014",
+    "customer": 2,
+    "owner_name": "Erik Johansson",
+    "country": "Sweden",
+    "product": 1,
+    "quantity": 58,
+    "selling_price": "18.00",
+    "total_price": "1044.00",
+    "shipment_date": "2026-03-10",
+    "expected_delivery": "2026-03-24",
+    "payment_status": "PAID",
+    "shipping_company": "DHL Global Forwarding",
+    "tracking_number": "TRK755817",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.169Z",
+    "updated_at": "2026-08-03T11:38:31.169Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 15,
+  "fields": {
+    "export_number": "EXP-00015",
+    "customer": 2,
+    "owner_name": "Erik Johansson",
+    "country": "Sweden",
+    "product": 6,
+    "quantity": 78,
+    "selling_price": "4.20",
+    "total_price": "327.60",
+    "shipment_date": "2026-07-03",
+    "expected_delivery": "2026-07-26",
+    "payment_status": "PENDING",
+    "shipping_company": "Kuehne+Nagel",
+    "tracking_number": "TRK680833",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.171Z",
+    "updated_at": "2026-08-03T11:38:31.171Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 16,
+  "fields": {
+    "export_number": "EXP-00016",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 7,
+    "quantity": 19,
+    "selling_price": "5.90",
+    "total_price": "112.10",
+    "shipment_date": "2026-04-05",
+    "expected_delivery": "2026-04-16",
+    "payment_status": "PAID",
+    "shipping_company": "DHL Global Forwarding",
+    "tracking_number": "TRK374708",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.172Z",
+    "updated_at": "2026-08-03T11:38:31.172Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 17,
+  "fields": {
+    "export_number": "EXP-00017",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 3,
+    "quantity": 31,
+    "selling_price": "78.00",
+    "total_price": "2418.00",
+    "shipment_date": "2026-04-28",
+    "expected_delivery": "2026-05-11",
+    "payment_status": "PAID",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK991777",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.174Z",
+    "updated_at": "2026-08-03T11:38:31.174Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 18,
+  "fields": {
+    "export_number": "EXP-00018",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 3,
+    "quantity": 108,
+    "selling_price": "78.00",
+    "total_price": "8424.00",
+    "shipment_date": "2026-07-02",
+    "expected_delivery": "2026-07-12",
+    "payment_status": "PAID",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK986415",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.176Z",
+    "updated_at": "2026-08-03T11:38:31.176Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 19,
+  "fields": {
+    "export_number": "EXP-00019",
+    "customer": 2,
+    "owner_name": "Erik Johansson",
+    "country": "Sweden",
+    "product": 3,
+    "quantity": 27,
+    "selling_price": "78.00",
+    "total_price": "2106.00",
+    "shipment_date": "2026-08-01",
+    "expected_delivery": "2026-08-19",
+    "payment_status": "PENDING",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK315379",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.178Z",
+    "updated_at": "2026-08-03T11:38:31.178Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 20,
+  "fields": {
+    "export_number": "EXP-00020",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 6,
+    "quantity": 87,
+    "selling_price": "4.20",
+    "total_price": "365.40",
+    "shipment_date": "2026-07-02",
+    "expected_delivery": "2026-07-24",
+    "payment_status": "PENDING",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK570955",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.179Z",
+    "updated_at": "2026-08-03T11:38:31.179Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 21,
+  "fields": {
+    "export_number": "EXP-00021",
+    "customer": 4,
+    "owner_name": "Yuki Tanaka",
+    "country": "Japan",
+    "product": 4,
+    "quantity": 166,
+    "selling_price": "6.40",
+    "total_price": "1062.40",
+    "shipment_date": "2026-07-04",
+    "expected_delivery": "2026-07-26",
+    "payment_status": "PAID",
+    "shipping_company": "DHL Global Forwarding",
+    "tracking_number": "TRK575071",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.179Z",
+    "updated_at": "2026-08-03T11:38:31.179Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 22,
+  "fields": {
+    "export_number": "EXP-00022",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 6,
+    "quantity": 189,
+    "selling_price": "4.20",
+    "total_price": "793.80",
+    "shipment_date": "2026-05-19",
+    "expected_delivery": "2026-06-08",
+    "payment_status": "PAID",
+    "shipping_company": "Kuehne+Nagel",
+    "tracking_number": "TRK205198",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.181Z",
+    "updated_at": "2026-08-03T11:38:31.181Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 23,
+  "fields": {
+    "export_number": "EXP-00023",
+    "customer": 3,
+    "owner_name": "Yousef Al Fahad",
+    "country": "United Arab Emirates",
+    "product": 7,
+    "quantity": 29,
+    "selling_price": "5.90",
+    "total_price": "171.10",
+    "shipment_date": "2026-08-11",
+    "expected_delivery": "2026-09-03",
+    "payment_status": "PAID",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK460788",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.183Z",
+    "updated_at": "2026-08-03T11:38:31.183Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 24,
+  "fields": {
+    "export_number": "EXP-00024",
+    "customer": 1,
+    "owner_name": "Sophia Bennett",
+    "country": "United States",
+    "product": 1,
+    "quantity": 64,
+    "selling_price": "18.00",
+    "total_price": "1152.00",
+    "shipment_date": "2026-04-29",
+    "expected_delivery": "2026-05-22",
+    "payment_status": "PARTIAL",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK494352",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee1"
+    ],
+    "created_at": "2026-08-03T11:38:31.185Z",
+    "updated_at": "2026-08-03T11:38:31.185Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 25,
+  "fields": {
+    "export_number": "EXP-00025",
+    "customer": 5,
+    "owner_name": "Thabo Nkosi",
+    "country": "South Africa",
+    "product": 2,
+    "quantity": 130,
+    "selling_price": "14.50",
+    "total_price": "1885.00",
+    "shipment_date": "2026-03-21",
+    "expected_delivery": "2026-04-15",
+    "payment_status": "PARTIAL",
+    "shipping_company": "DHL Global Forwarding",
+    "tracking_number": "TRK733750",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.186Z",
+    "updated_at": "2026-08-03T11:38:31.186Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 26,
+  "fields": {
+    "export_number": "EXP-00026",
+    "customer": 4,
+    "owner_name": "Yuki Tanaka",
+    "country": "Japan",
+    "product": 1,
+    "quantity": 71,
+    "selling_price": "18.00",
+    "total_price": "1278.00",
+    "shipment_date": "2026-06-04",
+    "expected_delivery": "2026-06-26",
+    "payment_status": "PAID",
+    "shipping_company": "FedEx Trade Networks",
+    "tracking_number": "TRK700243",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.187Z",
+    "updated_at": "2026-08-03T11:38:31.187Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 27,
+  "fields": {
+    "export_number": "EXP-00027",
+    "customer": 4,
+    "owner_name": "Yuki Tanaka",
+    "country": "Japan",
+    "product": 7,
+    "quantity": 120,
+    "selling_price": "5.90",
+    "total_price": "708.00",
+    "shipment_date": "2026-07-09",
+    "expected_delivery": "2026-07-24",
+    "payment_status": "PARTIAL",
+    "shipping_company": "DHL Global Forwarding",
+    "tracking_number": "TRK720533",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.189Z",
+    "updated_at": "2026-08-03T11:38:31.189Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 28,
+  "fields": {
+    "export_number": "EXP-00028",
+    "customer": 5,
+    "owner_name": "Thabo Nkosi",
+    "country": "South Africa",
+    "product": 2,
+    "quantity": 162,
+    "selling_price": "14.50",
+    "total_price": "2349.00",
+    "shipment_date": "2026-04-27",
+    "expected_delivery": "2026-05-17",
+    "payment_status": "PAID",
+    "shipping_company": "DHL Global Forwarding",
+    "tracking_number": "TRK301187",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "employee2"
+    ],
+    "created_at": "2026-08-03T11:38:31.190Z",
+    "updated_at": "2026-08-03T11:38:31.190Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 29,
+  "fields": {
+    "export_number": "EXP-00029",
+    "customer": 2,
+    "owner_name": "Erik Johansson",
+    "country": "Sweden",
+    "product": 2,
+    "quantity": 48,
+    "selling_price": "14.50",
+    "total_price": "696.00",
+    "shipment_date": "2026-06-28",
+    "expected_delivery": "2026-07-07",
+    "payment_status": "PAID",
+    "shipping_company": "Kuehne+Nagel",
+    "tracking_number": "TRK582403",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.192Z",
+    "updated_at": "2026-08-03T11:38:31.192Z"
+  }
+},
+{
+  "model": "exports.exportorder",
+  "pk": 30,
+  "fields": {
+    "export_number": "EXP-00030",
+    "customer": 1,
+    "owner_name": "Sophia Bennett",
+    "country": "United States",
+    "product": 8,
+    "quantity": 128,
+    "selling_price": "11.00",
+    "total_price": "1408.00",
+    "shipment_date": "2026-04-12",
+    "expected_delivery": "2026-04-30",
+    "payment_status": "PAID",
+    "shipping_company": "Kuehne+Nagel",
+    "tracking_number": "TRK513330",
+    "remark": "",
+    "invoice_upload": "",
+    "created_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.194Z",
+    "updated_at": "2026-08-03T11:38:31.194Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 1,
+  "fields": {
+    "reference_no": "PAY-00001",
+    "direction": "OUTGOING",
+    "import_order": 1,
+    "export_order": null,
+    "amount": "314.40",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-07-05",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.102Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 2,
+  "fields": {
+    "reference_no": "PAY-00002",
+    "direction": "OUTGOING",
+    "import_order": 2,
+    "export_order": null,
+    "amount": "2010.00",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-07-24",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.104Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 3,
+  "fields": {
+    "reference_no": "PAY-00003",
+    "direction": "OUTGOING",
+    "import_order": 3,
+    "export_order": null,
+    "amount": "11088.00",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-08-06",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.106Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 4,
+  "fields": {
+    "reference_no": "PAY-00004",
+    "direction": "OUTGOING",
+    "import_order": 4,
+    "export_order": null,
+    "amount": "7392.00",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-05-30",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.108Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 5,
+  "fields": {
+    "reference_no": "PAY-00005",
+    "direction": "OUTGOING",
+    "import_order": 5,
+    "export_order": null,
+    "amount": "359.60",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-04-27",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.110Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 6,
+  "fields": {
+    "reference_no": "PAY-00006",
+    "direction": "OUTGOING",
+    "import_order": 7,
+    "export_order": null,
+    "amount": "7980.00",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-03-22",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.113Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 7,
+  "fields": {
+    "reference_no": "PAY-00007",
+    "direction": "OUTGOING",
+    "import_order": 9,
+    "export_order": null,
+    "amount": "855.60",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-07-08",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.117Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 8,
+  "fields": {
+    "reference_no": "PAY-00008",
+    "direction": "OUTGOING",
+    "import_order": 11,
+    "export_order": null,
+    "amount": "2730.00",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-06-07",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.120Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 9,
+  "fields": {
+    "reference_no": "PAY-00009",
+    "direction": "OUTGOING",
+    "import_order": 12,
+    "export_order": null,
+    "amount": "381.60",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-04-02",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.122Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 10,
+  "fields": {
+    "reference_no": "PAY-00010",
+    "direction": "OUTGOING",
+    "import_order": 14,
+    "export_order": null,
+    "amount": "675.80",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-07-13",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.125Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 11,
+  "fields": {
+    "reference_no": "PAY-00011",
+    "direction": "OUTGOING",
+    "import_order": 15,
+    "export_order": null,
+    "amount": "345.00",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-05-12",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.127Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 12,
+  "fields": {
+    "reference_no": "PAY-00012",
+    "direction": "OUTGOING",
+    "import_order": 18,
+    "export_order": null,
+    "amount": "619.20",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-05-21",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.130Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 13,
+  "fields": {
+    "reference_no": "PAY-00013",
+    "direction": "OUTGOING",
+    "import_order": 22,
+    "export_order": null,
+    "amount": "14910.00",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-03-10",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.136Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 14,
+  "fields": {
+    "reference_no": "PAY-00014",
+    "direction": "OUTGOING",
+    "import_order": 23,
+    "export_order": null,
+    "amount": "483.60",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-06-09",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.138Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 15,
+  "fields": {
+    "reference_no": "PAY-00015",
+    "direction": "OUTGOING",
+    "import_order": 26,
+    "export_order": null,
+    "amount": "1875.00",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-07-19",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.142Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 16,
+  "fields": {
+    "reference_no": "PAY-00016",
+    "direction": "OUTGOING",
+    "import_order": 27,
+    "export_order": null,
+    "amount": "1999.20",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-07-15",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.144Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 17,
+  "fields": {
+    "reference_no": "PAY-00017",
+    "direction": "OUTGOING",
+    "import_order": 29,
+    "export_order": null,
+    "amount": "1467.20",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-05-02",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.147Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 18,
+  "fields": {
+    "reference_no": "PAY-00018",
+    "direction": "OUTGOING",
+    "import_order": 30,
+    "export_order": null,
+    "amount": "8232.00",
+    "currency": "USD",
+    "method": "LC",
+    "status": "PAID",
+    "payment_date": "2026-04-11",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.149Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 19,
+  "fields": {
+    "reference_no": "PAY-00019",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 1,
+    "amount": "542.80",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-03-14",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.152Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 20,
+  "fields": {
+    "reference_no": "PAY-00020",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 5,
+    "amount": "2146.00",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-06-30",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.157Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 21,
+  "fields": {
+    "reference_no": "PAY-00021",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 6,
+    "amount": "684.80",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-03-19",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.158Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 22,
+  "fields": {
+    "reference_no": "PAY-00022",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 7,
+    "amount": "1242.00",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-04-15",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.160Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 23,
+  "fields": {
+    "reference_no": "PAY-00023",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 8,
+    "amount": "12324.00",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-04-29",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.162Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 24,
+  "fields": {
+    "reference_no": "PAY-00024",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 13,
+    "amount": "1696.50",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-05-17",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.168Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 25,
+  "fields": {
+    "reference_no": "PAY-00025",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 14,
+    "amount": "1044.00",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-03-13",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.170Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 26,
+  "fields": {
+    "reference_no": "PAY-00026",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 16,
+    "amount": "112.10",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-04-08",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.173Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 27,
+  "fields": {
+    "reference_no": "PAY-00027",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 17,
+    "amount": "2418.00",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-05-01",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.175Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 28,
+  "fields": {
+    "reference_no": "PAY-00028",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 18,
+    "amount": "8424.00",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-07-05",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.177Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 29,
+  "fields": {
+    "reference_no": "PAY-00029",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 21,
+    "amount": "1062.40",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-07-07",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.180Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 30,
+  "fields": {
+    "reference_no": "PAY-00030",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 22,
+    "amount": "793.80",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-05-22",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.182Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 31,
+  "fields": {
+    "reference_no": "PAY-00031",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 23,
+    "amount": "171.10",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-08-14",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.184Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 32,
+  "fields": {
+    "reference_no": "PAY-00032",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 26,
+    "amount": "1278.00",
+    "currency": "USD",
+    "method": "ONLINE",
+    "status": "PAID",
+    "payment_date": "2026-06-07",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.188Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 33,
+  "fields": {
+    "reference_no": "PAY-00033",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 28,
+    "amount": "2349.00",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-04-30",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.191Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 34,
+  "fields": {
+    "reference_no": "PAY-00034",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 29,
+    "amount": "696.00",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-07-01",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.193Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": 35,
+  "fields": {
+    "reference_no": "PAY-00035",
+    "direction": "INCOMING",
+    "import_order": null,
+    "export_order": 30,
+    "amount": "1408.00",
+    "currency": "USD",
+    "method": "BANK_TRANSFER",
+    "status": "PAID",
+    "payment_date": "2026-04-15",
+    "notes": "",
+    "recorded_by": [
+      "manager1"
+    ],
+    "created_at": "2026-08-03T11:38:31.195Z"
+  }
+},
+{
+  "model": "employees.employee",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "employee1"
+    ],
+    "employee_id": "EMP-0001",
+    "gender": "MALE",
+    "dob": "1994-05-12",
+    "address": "221B Trade Street",
+    "department": "IMPORTS",
+    "joining_date": "2023-01-10",
+    "salary": "45000.00",
+    "emergency_contact_name": "Family Contact",
+    "emergency_contact_phone": "+1-000-000-0000",
+    "created_at": "2026-08-03T11:38:30.778Z"
+  }
+},
+{
+  "model": "employees.employee",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "employee2"
+    ],
+    "employee_id": "EMP-0002",
+    "gender": "FEMALE",
+    "dob": "1994-05-12",
+    "address": "221B Trade Street",
+    "department": "EXPORTS",
+    "joining_date": "2023-01-10",
+    "salary": "45000.00",
+    "emergency_contact_name": "Family Contact",
+    "emergency_contact_phone": "+1-000-000-0000",
+    "created_at": "2026-08-03T11:38:31.075Z"
+  }
+},
+{
+  "model": "approvals.inventoryrequest",
+  "pk": 1,
+  "fields": {
+    "request_number": "REQ-00001",
+    "product": 1,
+    "request_type": "REMOVE",
+    "quantity": 60,
+    "reason": "Routine warehouse stock adjustment.",
+    "status": "PENDING",
+    "requested_by": [
+      "employee1"
+    ],
+    "reviewed_by": null,
+    "review_note": "",
+    "requested_at": "2026-08-03T11:38:31.197Z",
+    "reviewed_at": null
+  }
+},
+{
+  "model": "approvals.inventoryrequest",
+  "pk": 2,
+  "fields": {
+    "request_number": "REQ-00002",
+    "product": 1,
+    "request_type": "REMOVE",
+    "quantity": 46,
+    "reason": "Routine warehouse stock adjustment.",
+    "status": "PENDING",
+    "requested_by": [
+      "employee1"
+    ],
+    "reviewed_by": null,
+    "review_note": "",
+    "requested_at": "2026-08-03T11:38:31.199Z",
+    "reviewed_at": null
+  }
+},
+{
+  "model": "approvals.inventoryrequest",
+  "pk": 3,
+  "fields": {
+    "request_number": "REQ-00003",
+    "product": 8,
+    "request_type": "ADD",
+    "quantity": 56,
+    "reason": "Routine warehouse stock adjustment.",
+    "status": "PENDING",
+    "requested_by": [
+      "employee1"
+    ],
+    "reviewed_by": null,
+    "review_note": "",
+    "requested_at": "2026-08-03T11:38:31.201Z",
+    "reviewed_at": null
+  }
+}
+]

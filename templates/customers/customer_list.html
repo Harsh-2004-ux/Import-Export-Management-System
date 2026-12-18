@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Customers{% endblock %}
+{% block page_title %}Customers{% endblock %}
+{% block page_subtitle %}{{ customers.paginator.count|default:customers|length }} customers{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <form class="d-flex flex-wrap gap-2" method="get">
+    <input type="text" name="q" value="{{ request.GET.q }}" class="form-control" style="width:220px;" placeholder="Search company...">
+    <select name="country" class="form-select" style="width:160px;">
+      <option value="">All Countries</option>
+      {% for c in countries %}<option value="{{ c }}" {% if request.GET.country == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    <select name="status" class="form-select" style="width:150px;">
+      <option value="">All Status</option>
+      <option value="ACTIVE" {% if request.GET.status == 'ACTIVE' %}selected{% endif %}>Active</option>
+      <option value="INACTIVE" {% if request.GET.status == 'INACTIVE' %}selected{% endif %}>Inactive</option>
+    </select>
+    <button class="btn btn-primary"><i class="fa-solid fa-filter"></i></button>
+  </form>
+  {% if can_manage %}<a href="{% url 'customers:create' %}" class="btn btn-teal"><i class="fa-solid fa-plus me-1"></i>Add Customer</a>{% endif %}
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Company</th><th>Owner</th><th>Country</th><th>Phone</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        {% for c in customers %}
+        <tr>
+          <td><a href="{% url 'customers:detail' c.pk %}" class="fw-semibold">{{ c.company_name }}</a></td>
+          <td>{{ c.owner_name }}</td><td>{{ c.country }}</td><td>{{ c.phone }}</td>
+          <td><span class="badge-status {% if c.status == 'ACTIVE' %}bg-soft-success{% else %}bg-soft-danger{% endif %}">{{ c.get_status_display }}</span></td>
+          <td class="text-end">
+            <a href="{% url 'customers:detail' c.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-eye"></i></a>
+            {% if can_manage %}<a href="{% url 'customers:update' c.pk %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>{% endif %}
+            {% if is_owner %}
+            <form action="{% url 'customers:delete' c.pk %}" method="post" class="d-inline confirm-delete" data-item-name="{{ c.company_name }}">
+              {% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No customers found.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

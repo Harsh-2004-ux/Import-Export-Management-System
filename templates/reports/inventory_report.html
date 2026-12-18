@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load iems_extras %}
+{% block title %}Inventory Report{% endblock %}
+{% block page_title %}Inventory Report{% endblock %}
+{% block page_subtitle %}Stock levels & valuation{% endblock %}
+{% block content %}
+{% include 'partials/report_toolbar.html' %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table data-table align-middle mb-0">
+      <thead><tr><th>Product ID</th><th>Name</th><th>Category</th><th>Stock</th><th>Min Stock</th><th>Unit</th><th>Purchase Price</th><th>Selling Price</th><th>Stock Value</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for p in products %}
+        <tr><td>{{ p.product_id }}</td><td>{{ p.name }}</td><td>{{ p.category }}</td><td>{{ p.current_stock }}</td><td>{{ p.minimum_stock }}</td>
+          <td>{{ p.get_unit_display }}</td><td>{{ p.purchase_price|currency }}</td><td>{{ p.selling_price|currency }}</td><td>{{ p.stock_value|currency }}</td>
+          <td><span class="badge-status bg-soft-{{ p.status|badge_class }}">{{ p.get_status_display }}</span></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

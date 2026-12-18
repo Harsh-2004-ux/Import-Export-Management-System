@@ -1,0 +1,50 @@
+<header class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="icon-btn d-lg-none" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+    <div class="page-title">
+      {% block page_title %}Dashboard{% endblock %}
+      <small>{% block page_subtitle %}Welcome back to IEMS{% endblock %}</small>
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center gap-2">
+    <button class="theme-toggle-btn" id="themeToggle" title="Toggle dark / light mode">
+      <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+
+    <div class="dropdown">
+      <button class="icon-btn position-relative" data-bs-toggle="dropdown">
+        <i class="fa-solid fa-bell"></i>
+        {% if nav_unread_count %}
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.6rem;">{{ nav_unread_count }}</span>
+        {% endif %}
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end p-2" style="width: 320px;">
+        <li class="px-2 py-1 fw-semibold small text-muted">NOTIFICATIONS</li>
+        {% for n in nav_notifications %}
+          <li><a class="dropdown-item small rounded {% if not n.is_read %}fw-semibold{% endif %}" href="{{ n.url|default:'#' }}">{{ n.verb }}
+            <div class="text-muted" style="font-size:.7rem;">{{ n.created_at|timesince }} ago</div>
+          </a></li>
+        {% empty %}
+          <li><span class="dropdown-item small text-muted">No notifications yet.</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="dropdown">
+      <button class="btn d-flex align-items-center gap-2 border rounded-3" data-bs-toggle="dropdown" style="border-color: var(--border-soft) !important;">
+        <span class="rounded-circle bg-soft-teal d-flex align-items-center justify-content-center" style="width:32px;height:32px;">
+          <i class="fa-solid fa-user"></i>
+        </span>
+        <span class="d-none d-md-inline small fw-semibold">{{ request.user.get_full_name|default:request.user.username }}</span>
+        <i class="fa-solid fa-chevron-down small"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="fa-solid fa-id-badge me-2"></i>My Profile</a></li>
+        {% if is_owner %}<li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="fa-solid fa-gear me-2"></i>Settings</a></li>{% endif %}
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-danger" href="{% url 'accounts:logout' %}"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</header>

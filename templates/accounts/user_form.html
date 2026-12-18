@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}New Manager{% endblock %}
+{% block page_title %}Create Manager Account{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card p-4">
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3"><label class="form-label small fw-semibold">Username</label>{{ form.username }}</div>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label small fw-semibold">First Name</label>{{ form.first_name }}</div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Last Name</label>{{ form.last_name }}</div>
+        </div>
+        <div class="mb-3 mt-3"><label class="form-label small fw-semibold">Email</label>{{ form.email }}</div>
+        <div class="mb-3"><label class="form-label small fw-semibold">Phone</label>{{ form.phone }}</div>
+        <div class="mb-3"><label class="form-label small fw-semibold">Password</label>{{ form.password }}</div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Role</label>
+          <select name="role" class="form-select">
+            <option value="MANAGER">Manager</option>
+            <option value="EMPLOYEE">Employee</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-teal px-4">Create Account</button>
+        <a href="{% url 'accounts:user_list' %}" class="btn btn-outline-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

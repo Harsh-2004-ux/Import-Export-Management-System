@@ -1,0 +1,5 @@
+{% if messages %}
+  {% for message in messages %}
+    <div data-django-message data-level="{{ message.tags }}" data-text="{{ message|escape }}" style="display:none;"></div>
+  {% endfor %}
+{% endif %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Employees{% endblock %}
+{% block page_title %}Employees{% endblock %}
+{% block page_subtitle %}{{ employees.paginator.count|default:employees|length }} employees{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <form class="d-flex flex-wrap gap-2" method="get">
+    <input type="text" name="q" value="{{ request.GET.q }}" class="form-control" style="width:220px;" placeholder="Search username...">
+    <select name="department" class="form-select" style="width:180px;">
+      <option value="">All Departments</option>
+      <option value="IMPORTS" {% if request.GET.department == 'IMPORTS' %}selected{% endif %}>Imports</option>
+      <option value="EXPORTS" {% if request.GET.department == 'EXPORTS' %}selected{% endif %}>Exports</option>
+      <option value="INVENTORY" {% if request.GET.department == 'INVENTORY' %}selected{% endif %}>Inventory / Warehouse</option>
+      <option value="ACCOUNTS" {% if request.GET.department == 'ACCOUNTS' %}selected{% endif %}>Accounts & Finance</option>
+      <option value="SALES" {% if request.GET.department == 'SALES' %}selected{% endif %}>Sales</option>
+      <option value="ADMIN" {% if request.GET.department == 'ADMIN' %}selected{% endif %}>Administration</option>
+    </select>
+    <button class="btn btn-primary"><i class="fa-solid fa-filter"></i></button>
+  </form>
+  <a href="{% url 'employees:create' %}" class="btn btn-teal"><i class="fa-solid fa-plus me-1"></i>Onboard Employee</a>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Employee ID</th><th>Name</th><th>Username</th><th>Department</th><th>Joining Date</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        {% for e in employees %}
+        <tr>
+          <td class="fw-semibold"><a href="{% url 'employees:detail' e.pk %}">{{ e.employee_id }}</a></td>
+          <td>{{ e.user.get_full_name|default:'—' }}</td>
+          <td>{{ e.user.username }}</td>
+          <td>{{ e.get_department_display }}</td>
+          <td>{{ e.joining_date|default:'—' }}</td>
+          <td class="text-end">
+            <a href="{% url 'employees:detail' e.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-eye"></i></a>
+            <a href="{% url 'employees:update' e.pk %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>
+            {% if is_owner %}
+            <form action="{% url 'employees:delete' e.pk %}" method="post" class="d-inline confirm-delete" data-item-name="{{ e.employee_id }}">
+              {% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No employees found.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ employee.employee_id }}{% endblock %}
+{% block page_title %}{{ employee.user.get_full_name|default:employee.user.username }}{% endblock %}
+{% block page_subtitle %}{{ employee.employee_id }} · {{ employee.get_department_display }}{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between mb-3">
+        <span class="badge-status bg-soft-navy">{{ employee.get_department_display }}</span>
+        <a href="{% url 'employees:update' employee.pk %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen me-1"></i>Edit</a>
+      </div>
+      <div class="row g-3 small">
+        <div class="col-md-6"><span class="text-muted">Username</span><div class="fw-semibold">{{ employee.user.username }}</div></div>
+        <div class="col-md-6"><span class="text-muted">Email</span><div class="fw-semibold">{{ employee.user.email|default:'—' }}</div></div>
+        <div class="col-md-6"><span class="text-muted">Phone</span><div class="fw-semibold">{{ employee.user.phone|default:'—' }}</div></div>
+        <div class="col-md-6"><span class="text-muted">Gender</span><div class="fw-semibold">{{ employee.get_gender_display|default:'—' }}</div></div>
+        <div class="col-md-6"><span class="text-muted">Date of Birth</span><div class="fw-semibold">{{ employee.dob|default:'—' }}</div></div>
+        <div class="col-md-6"><span class="text-muted">Joining Date</span><div class="fw-semibold">{{ employee.joining_date|default:'—' }}</div></div>
+        {% if can_manage %}
+        <div class="col-md-6"><span class="text-muted">Salary</span><div class="fw-semibold">{{ employee.salary|default:'—' }}</div></div>
+        {% endif %}
+        <div class="col-md-6"><span class="text-muted">Emergency Contact</span><div class="fw-semibold">{{ employee.emergency_contact_name|default:'—' }} {{ employee.emergency_contact_phone }}</div></div>
+        <div class="col-12"><span class="text-muted">Address</span><div class="fw-semibold">{{ employee.address|default:'—' }}</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-3"><a href="{% url 'employees:list' %}" class="btn btn-outline-secondary w-100"><i class="fa-solid fa-arrow-left me-1"></i>Back to Employees</a></div>
+  </div>
+</div>
+{% endblock %}
